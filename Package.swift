@@ -39,10 +39,10 @@ let package = Package(
            targets: ["NimbusLiveRampKit"]),
         .library(
            name: "NimbusRequestAPSKit",
-           targets: ["NimbusRequestAPSKit", "DTBiOSSDK"]),
+           targets: ["NimbusRequestAPSKit"]),
         .library(
            name: "NimbusUnityKit",
-           targets: ["NimbusUnityKit", "UnityAds"]),
+           targets: ["NimbusUnityKit"]),
         .library(
            name: "NimbusVungleKit",
            targets: ["NimbusVungleKit"]),
@@ -58,15 +58,6 @@ let package = Package(
         .library(
            name: "NimbusInMobiKit",
            targets: ["NimbusInMobiKit"]),
-        .library(
-           name: "NimbusRequestAPSKit-WithoutDTBiOSSDK",
-           targets: ["NimbusRequestAPSKit"]),
-        .library(
-           name: "NimbusFANKit-WithoutFBAudienceNetwork",
-           targets: ["NimbusRenderFANKit", "NimbusRequestFANKit"]),
-        .library(
-           name: "NimbusUnityKit-WithoutUnityAds",
-           targets: ["NimbusUnityKit"]),
     ],
     dependencies: [
         .package(url: "https://github.com/LiveRamp/ats-sdk-ios.git", from: "2.5.0"),
@@ -76,7 +67,10 @@ let package = Package(
         .package(url: "https://github.com/Mintegral-official/MintegralAdSDK-Swift-Package", "7.6.7"..<"9.0.0"),
         .package(url: "https://github.com/mobilefuse/mobilefuse-ios-sdk-spm", from: "1.10.0"),
         .package(url: "https://github.com/facebook/FBAudienceNetwork", from: "6.21.0"),
-        .package(url: "https://github.com/moloco/moloco-sdk-ios-spm", from: "4.4.1")
+        .package(url: "https://github.com/moloco/moloco-sdk-ios-spm", from: "4.4.1"),
+        .package(url: "https://github.com/amzn/swift-package-manager-amazon-aps", from: "5.6.6"),
+        .package(url: "https://github.com/InMobi/InMobiSDK-Swift-Package", from: "11.0.0"),
+        .package(url: "https://github.com/Unity-Technologies/Unity-Ads-Swift-Package", from: "4.15.1"),
     ],
     targets: [
         .framework(
@@ -120,10 +114,10 @@ let package = Package(
             dependencies: ["NimbusRequestTarget", .LiveRamp]),
         .target(
             name: "NimbusRequestAPSKit",
-            dependencies: ["NimbusRequestTarget"]),
+            dependencies: ["NimbusRequestTarget", .APS]),
         .target(
             name: "NimbusUnityKit",
-            dependencies: ["NimbusRenderTarget", "NimbusRequestTarget"]),
+            dependencies: ["NimbusRenderTarget", "NimbusRequestTarget", .Unity]),
         .target(
             name: "NimbusMintegralKit",
             dependencies: ["NimbusRenderTarget", "NimbusRequestTarget", .Mintegral]),
@@ -135,7 +129,7 @@ let package = Package(
             dependencies: ["NimbusRenderTarget", "NimbusRequestTarget", .Moloco]),
         .target(
             name: "NimbusInMobiKit",
-            dependencies: ["NimbusRenderTarget", "NimbusRequestTarget", "InMobiSDK"]),
+            dependencies: ["NimbusRenderTarget", "NimbusRequestTarget", .InMobi]),
         .target(
             name: "NimbusVungleKit",
             dependencies: ["NimbusRenderTarget", "NimbusRequestTarget", .Vungle]),
@@ -143,18 +137,6 @@ let package = Package(
             name: "OMSDK_Adsbynimbus",
             url: "https://adsbynimbus-public.s3.us-east-1.amazonaws.com/iOS/external/omsdk/1.6.9/OMSDK_Adsbynimbus-1.6.9.zip",
             checksum: "f0a0b6d7316319581154c766127333b1c84a9813ec15095d3b1cef4467692f36"),
-        .binaryTarget(
-             name: "DTBiOSSDK",
-             url: "https://d14jk8f50gmy3e.cloudfront.net/iOS_APS_SDK/APS_iOS_SDK-5.3.3.zip",
-             checksum: "8e63092764121356b6e3e56d6f1f4b108ba602fb20b93373a5129d3902f77742"),
-        .binaryTarget(
-            name: "UnityAds",
-            url: "https://github.com/Unity-Technologies/unity-ads-ios/releases/download/4.15.1/UnityAds.zip",
-            checksum: "14bf337196be779f91f894c6bc919b3394cf599a6c3a2e3da434773906b68a68"),
-        .binaryTarget(
-            name: "InMobiSDK",
-            url: "https://dl.inmobi.com/inmobi-sdk/IM/InMobi-iOS-SDK-10.8.6.zip",
-            checksum: "ab0f05cd8aa0a7b1085a2b4f57f06ba27ae5dc310e1d9c1241011bba6ba98949")
     ]
 )
 
@@ -183,6 +165,12 @@ extension Target.Dependency {
     static let MobileFuse = product(name: "MobileFuseSDK", package: "mobilefuse-ios-sdk-spm")
     static let Facebook = product(name: "FBAudienceNetwork", package: "FBAudienceNetwork")
     static let Moloco = product(name: "MolocoSDK", package: "moloco-sdk-ios-spm")
+    static let APS = product(
+        name: "AmazonPublisherServicesSDK",
+        package: "swift-package-manager-amazon-aps"
+    )
+    static let InMobi = product(name: "InMobiSDK", package: "InMobiSDK-Swift-Package")
+    static let Unity = product(name: "UnityAds", package: "Unity-Ads-Swift-Package")
 }
 
 package.targets += [
